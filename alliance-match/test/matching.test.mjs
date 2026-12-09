@@ -206,3 +206,35 @@ test('resolveName: decorated OCR tail resolves by registered-name prefix', async
   // 短い登録名(3文字未満)や複数候補では誤って寄せない
   assert.equal(resolveName('ma', master).name, 'ma');
 });
+
+test('resolveName: decorated exact match (⊰HAL⊱ → HAL)', async () => {
+  const { resolveName } = await import('../js/matching.js');
+  const master = { names: ['HAL', 'ouka', 'ERROR', 'ERROR2'], aliases: {} };
+  assert.equal(resolveName('⊰HAL⊱', master).name, 'HAL');
+  assert.equal(resolveName('⊰ouka⊱', master).name, 'ouka');
+  assert.equal(resolveName('꧁ERROR꧂', master).name, 'ERROR');
+});
+
+test('members: seed merge keeps local edits and adds new people', async () => {
+  const { normalizeMembers, applyMembersSeedIfNewer, summarize } = await import('../js/members.js');
+  const cur = normalizeMembers({ seedVersion: 1, alliance: 'and', members: [{ name: 'oreo', rank: 'R4', power: 87.4, leader: true, activity: 'online' }, { name: 'オレサブ', rank: 'R4', sub: true, mainName: 'oreo' }] });
+  const seed = normalizeMembers({ version: 2, alliance: 'and', members: [{ name: 'oreo', rank: 'R3' }, { name: 'ERROR', rank: 'R3', power: 68.3 }] });
+  seed.seedVersion = 2;
+  const { master, applied, added } = applyMembersSeedIfNewer(cur, seed);
+  assert.equal(applied, true);
+  assert.equal(added, 1);
+  const oreo = master.members.find((m) => m.name === 'oreo');
+  assert.equal(oreo.rank, 'R4', 'local edit kept');
+  assert.equal(oreo.activity, 'online');
+  const sm = summarize(master);
+  assert.equal(sm.mains, 2);
+  assert.equal(sm.subs, 1);
+  assert.equal(sm.leaders, 1);
+  // 同梱が新しくなければ何もしない
+  assert.equal(applyMembersSeedIfNewer(master, seed).applied, false);
+  // ERROR と ERROR2、たは。と たは。sub は別人として両方残る
+  const seed3 = normalizeMembers({ version: 3, members: [{ name: 'ERROR' }, { name: 'ERROR2', sub: true }, { name: 'たは。' }, { name: 'たは。sub', sub: true }] });
+  seed3.seedVersion = 3;
+  const m3 = applyMembersSeedIfNewer(normalizeMembers({}), seed3).master;
+  assert.deepEqual(m3.members.map((m) => m.name), ['ERROR', 'ERROR2', 'たは。', 'たは。sub']);
+});

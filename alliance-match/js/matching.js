@@ -257,12 +257,15 @@ export function resolveName(raw, master) {
   const names = master?.names || [];
   const exact = names.find((n) => normalizeName(n) === key);
   if (exact) return { name: exact, how: 'exact', score: 1 };
+  // 飾り記号(⊰ ⊱ ❀ など)を除けば同じ名前(例: ⊰HAL⊱ → HAL)
+  const core = (v) => normalizeName(v).replace(/[^\p{L}\p{N}]/gu, '');
+  const ck = core(raw);
+  const cores = ck ? names.filter((n) => core(n) === ck) : [];
+  if (cores.length === 1) return { name: cores[0], how: 'exact', score: 1 };
   const scored = names.map((n) => ({ n, s: nameSimilarity(raw, n) })).sort((a, b) => b.s - a.s);
   const best = scored[0], second = scored[1];
   if (best && best.s >= 0.6 && (!second || second.s <= best.s - 0.1)) return { name: best.n, how: 'fuzzy', score: best.s };
   // 飾り記号やゴミが後ろに付いた読み取り(例: ほんこつ0⑲ぇ0 → ぽんこつ)は、登録名が先頭に一致すればその人
-  const core = (v) => normalizeName(v).replace(/[^\p{L}\p{N}]/gu, '');
-  const ck = core(raw);
   const prefixed = names.filter((n) => { const cn = core(n); return cn.length >= 3 && ck.length > cn.length && ck.startsWith(cn); });
   if (prefixed.length === 1) return { name: prefixed[0], how: 'prefix', score: 0.9 };
   return { name: raw, how: null, score: best ? best.s : 0 };
