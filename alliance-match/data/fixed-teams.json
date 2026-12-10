@@ -1,0 +1,781 @@
+{
+ "version": 1,
+ "alliance": "and",
+ "updatedAt": "2026-12-10",
+ "members": [
+  {
+   "team": "E",
+   "name": "§Ti Amo§",
+   "rank": "R5",
+   "power": 119.5,
+   "leader": true,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "A",
+   "name": "Velika",
+   "rank": "R4",
+   "power": 135.2,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "F",
+   "name": "Tzuyuuuuuuuu",
+   "rank": "R4",
+   "power": 116,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "C",
+   "name": "おばけ？",
+   "rank": "R4",
+   "power": 93.3,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "A",
+   "name": "oreo",
+   "rank": "R4",
+   "power": 87.4,
+   "leader": true,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "D",
+   "name": "ナギの玉三郎",
+   "rank": "R4",
+   "power": 75.1,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "C",
+   "name": "ouka",
+   "rank": "R4",
+   "power": 71.1,
+   "leader": true,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "F",
+   "name": "あしゅ",
+   "rank": "R4",
+   "power": 62.9,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "A",
+   "name": "あかね",
+   "rank": "R4",
+   "power": 62.1,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "C",
+   "name": "おもち",
+   "rank": "R4",
+   "power": 71.1,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "E",
+   "name": "アンネ",
+   "rank": "R4",
+   "power": 60.3,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "F",
+   "name": "ame",
+   "rank": "R3",
+   "power": 121.7,
+   "leader": true,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "G",
+   "name": "マカブラ",
+   "rank": "R3",
+   "power": 103.8,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "G",
+   "name": "激熱のけけけ",
+   "rank": "R3",
+   "power": 89.9,
+   "leader": true,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "E",
+   "name": "パトラ",
+   "rank": "R3",
+   "power": 88.2,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "B",
+   "name": "ベジータ",
+   "rank": "R3",
+   "power": 86.4,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "G",
+   "name": "まひろ",
+   "rank": "R3",
+   "power": 84.2,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "E",
+   "name": "ISFJのVanilla",
+   "rank": "R3",
+   "power": 80.5,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "C",
+   "name": "SEED",
+   "rank": "R3",
+   "power": 76.9,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "C",
+   "name": "うゆ~",
+   "rank": "R3",
+   "power": 75.1,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "B",
+   "name": "maki",
+   "rank": "R3",
+   "power": 72.6,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "G",
+   "name": "ななな",
+   "rank": "R3",
+   "power": 70.4,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "D",
+   "name": "ラ・フランス",
+   "rank": "R3",
+   "power": 70.4,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "B",
+   "name": "ERROR",
+   "rank": "R3",
+   "power": 68.3,
+   "leader": true,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "D",
+   "name": "やおや",
+   "rank": "R3",
+   "power": 66.3,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "D",
+   "name": "kamonegi",
+   "rank": "R3",
+   "power": 65.3,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "B",
+   "name": "takelight",
+   "rank": "R3",
+   "power": 63.2,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "A",
+   "name": "アトム",
+   "rank": "R3",
+   "power": 63,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "F",
+   "name": "たらこ",
+   "rank": "R3",
+   "power": 62.8,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "D",
+   "name": "みーたん",
+   "rank": "R3",
+   "power": 62.6,
+   "leader": true,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "C",
+   "name": "りりのすけ",
+   "rank": "R3",
+   "power": 61.1,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "D",
+   "name": "たは。",
+   "rank": "R3",
+   "power": 61,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "B",
+   "name": "KiiiiiNG",
+   "rank": "R3",
+   "power": 56.3,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "E",
+   "name": "幸運の鳥ちゃん",
+   "rank": "R3",
+   "power": 56.2,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "B",
+   "name": "ドナドナドナ",
+   "rank": "R3",
+   "power": 55.1,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "E",
+   "name": "naby",
+   "rank": "R3",
+   "power": 53.9,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "D",
+   "name": "小次郎",
+   "rank": "R3",
+   "power": 53.1,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "E",
+   "name": "いろろ",
+   "rank": "R3",
+   "power": 53,
+   "leader": true,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "A",
+   "name": "グレン",
+   "rank": "R3",
+   "power": 52.1,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "A",
+   "name": "SUPERMICRO",
+   "rank": "R3",
+   "power": 52,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "B",
+   "name": "イルカ",
+   "rank": "R3",
+   "power": 51.5,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "C",
+   "name": "むちはな",
+   "rank": "R3",
+   "power": 51.1,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "A",
+   "name": "naty5963",
+   "rank": "R3",
+   "power": 51.1,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "D",
+   "name": "こんこん",
+   "rank": "R3",
+   "power": 49.1,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "E",
+   "name": "さかなさん",
+   "rank": "R3",
+   "power": 47.4,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "F",
+   "name": "にほん",
+   "rank": "R3",
+   "power": 46.9,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "F",
+   "name": "TOURER V",
+   "rank": "R3",
+   "power": 45.8,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "F",
+   "name": "ツンステ",
+   "rank": "R3",
+   "power": 45.7,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "G",
+   "name": "6&Cみんな愛してる！byひろゆ",
+   "rank": "R3",
+   "power": 45.1,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "F",
+   "name": "NA ni",
+   "rank": "R3",
+   "power": 45,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "G",
+   "name": "sun",
+   "rank": "R3",
+   "power": 45,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "E",
+   "name": "みみくろちゃん",
+   "rank": "R3",
+   "power": 45,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "D",
+   "name": "ぱるぱるの実",
+   "rank": "R3",
+   "power": 40.5,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "C",
+   "name": "pecas",
+   "rank": "R3",
+   "power": 40.2,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "G",
+   "name": "イトハナ",
+   "rank": "R3",
+   "power": 39.3,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "C",
+   "name": "たちゃ",
+   "rank": "R3",
+   "power": 33.7,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "D",
+   "name": "夜のゆーるる",
+   "rank": "R3",
+   "power": 37.3,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "B",
+   "name": "ありまる",
+   "rank": "R3",
+   "power": 36.3,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "A",
+   "name": "nashika",
+   "rank": "R3",
+   "power": 36.2,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "B",
+   "name": "ともきんぐ牧師",
+   "rank": "R3",
+   "power": 36.2,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "B",
+   "name": "ヒレカツ",
+   "rank": "R3",
+   "power": 33.4,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "A",
+   "name": "AuroraDoraemon's",
+   "rank": "R3",
+   "power": 32.2,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "A",
+   "name": "nakasuG",
+   "rank": "R3",
+   "power": 31.7,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "F",
+   "name": "ライチ",
+   "rank": "R3",
+   "power": 26.2,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "G",
+   "name": "ラーメン戦隊@グリーン",
+   "rank": "R3",
+   "power": 25.4,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "G",
+   "name": "nano",
+   "rank": "R3",
+   "power": 24.7,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "F",
+   "name": "ルンルンルンバ",
+   "rank": "R3",
+   "power": 18.4,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "G",
+   "name": "Jaro",
+   "rank": "R3",
+   "power": 14.4,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "E",
+   "name": "ラーメン戦隊@ピンク",
+   "rank": "R3",
+   "power": 13.2,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "C",
+   "name": "みやび",
+   "rank": "R3",
+   "power": 5.2,
+   "leader": false,
+   "sub": false,
+   "mainName": ""
+  },
+  {
+   "team": "B",
+   "name": "ERROR2",
+   "rank": "R2",
+   "power": 43.4,
+   "leader": false,
+   "sub": true,
+   "mainName": "ERROR"
+  },
+  {
+   "team": "C",
+   "name": "HAL",
+   "rank": "R2",
+   "power": 39.5,
+   "leader": false,
+   "sub": true,
+   "mainName": "ouka"
+  },
+  {
+   "team": "D",
+   "name": "玉サブ郎",
+   "rank": "R2",
+   "power": 35.8,
+   "leader": false,
+   "sub": true,
+   "mainName": "ナギの玉三郎"
+  },
+  {
+   "team": "F",
+   "name": "Tzuyuラブ",
+   "rank": "R2",
+   "power": 18.3,
+   "leader": false,
+   "sub": true,
+   "mainName": "Tzuyuuuuuuuu"
+  },
+  {
+   "team": "E",
+   "name": "Qoo",
+   "rank": "R2",
+   "power": 35.6,
+   "leader": false,
+   "sub": true,
+   "mainName": "アンネ"
+  },
+  {
+   "team": "C",
+   "name": "助三郎",
+   "rank": "R2",
+   "power": 31.7,
+   "leader": false,
+   "sub": true,
+   "mainName": "りりのすけ"
+  },
+  {
+   "team": "A",
+   "name": "オレサブ",
+   "rank": "R2",
+   "power": 24.9,
+   "leader": false,
+   "sub": true,
+   "mainName": "oreo"
+  },
+  {
+   "team": "B",
+   "name": "KING sub",
+   "rank": "R2",
+   "power": 24.9,
+   "leader": false,
+   "sub": true,
+   "mainName": "KiiiiiNG"
+  },
+  {
+   "team": "C",
+   "name": "oukaサブサブ",
+   "rank": "R2",
+   "power": 24,
+   "leader": false,
+   "sub": true,
+   "mainName": "ouka"
+  },
+  {
+   "team": "E",
+   "name": "パトパト",
+   "rank": "R2",
+   "power": 20.9,
+   "leader": false,
+   "sub": true,
+   "mainName": "パトラ"
+  },
+  {
+   "team": "G",
+   "name": "nanana",
+   "rank": "R2",
+   "power": 19.2,
+   "leader": false,
+   "sub": true,
+   "mainName": "ななな"
+  },
+  {
+   "team": "E",
+   "name": "ＮＡＢＹ",
+   "rank": "R2",
+   "power": 14,
+   "leader": false,
+   "sub": true,
+   "mainName": "naby"
+  },
+  {
+   "team": "A",
+   "name": "MAGURO",
+   "rank": "R2",
+   "power": 11.2,
+   "leader": false,
+   "sub": true,
+   "mainName": "oreo"
+  },
+  {
+   "team": "G",
+   "name": "シケモク拾いlv10",
+   "rank": "R2",
+   "power": 10.8,
+   "leader": false,
+   "sub": true,
+   "mainName": ""
+  },
+  {
+   "team": "D",
+   "name": "たは。sub",
+   "rank": "R2",
+   "power": 6.4,
+   "leader": false,
+   "sub": true,
+   "mainName": "たは。"
+  },
+  {
+   "team": "B",
+   "name": "チャオズ",
+   "rank": "R2",
+   "power": 3.6,
+   "leader": false,
+   "sub": true,
+   "mainName": "ベジータ"
+  }
+ ]
+}
