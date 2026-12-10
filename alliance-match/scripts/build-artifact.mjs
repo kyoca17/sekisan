@@ -22,7 +22,7 @@ ${css}
 ${body.trim()}
 `;
 fs.writeFileSync(path.join(out, 'index.html'), page);
-for (const f of ['app.js', 'ocr.js', 'matching.js', 'names.js', 'members.js']) fs.copyFileSync(path.join(root, 'js', f), path.join(out, 'js', f));
+for (const f of ['app.js', 'ocr.js', 'matching.js', 'names.js', 'members.js', 'fixed.js']) fs.copyFileSync(path.join(root, 'js', f), path.join(out, 'js', f));
 fs.mkdirSync(path.join(out, 'data'), { recursive: true });
 fs.copyFileSync(path.join(root, 'data/names.json'), path.join(out, 'data/names.json'));
 fs.copyFileSync(path.join(root, 'data/template.json'), path.join(out, 'data/template.json'));

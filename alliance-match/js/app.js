@@ -1,10 +1,11 @@
 // 画面制御
-import { OcrEngine, loadImage, extractVoteCards, extractDateTime } from './ocr.js?v=19';
-import { parsePower, formatPowerM, formTeams, formFixedTeams, buildAnnouncement, topMember, nameSimilarity, resolveName, learnName, sameName, teamLabel, DEFAULT_TEMPLATE, DEFAULT_EVENT_NAME } from './matching.js?v=19';
-import { loadNames, saveNames, fetchSeed as fetchNamesSeed, applySeedIfNewer, emptyNames } from './names.js?v=19';
-import { emptyMembers, normalizeMember, sameMember, loadMembers, saveMembers, fetchMembersSeed, applyMembersSeedIfNewer, mainAccounts, summarize, exportMembersJson, RANKS, ACTIVITIES } from './members.js?v=19';
+import { OcrEngine, loadImage, extractVoteCards, extractDateTime } from './ocr.js?v=20';
+import { parsePower, formatPowerM, formTeams, formFixedTeams, buildAnnouncement, topMember, nameSimilarity, resolveName, learnName, sameName, teamLabel, DEFAULT_TEMPLATE, DEFAULT_EVENT_NAME } from './matching.js?v=20';
+import { loadNames, saveNames, fetchSeed as fetchNamesSeed, applySeedIfNewer, emptyNames } from './names.js?v=20';
+import { emptyMembers, normalizeMember, sameMember, loadMembers, saveMembers, fetchMembersSeed, applyMembersSeedIfNewer, mainAccounts, summarize, exportMembersJson, RANKS, ACTIVITIES } from './members.js?v=20';
+import { emptyFixed, loadFixed, saveFixed, labelsFor, teamOf, autoAssign, teamStats, fixedText, isR4 } from './fixed.js?v=20';
 
-const APP_VERSION = '19'; // 配信キャッシュ対策。公開時は index.html の ?v= と合わせて上げる
+const APP_VERSION = '20'; // 配信キャッシュ対策。公開時は index.html の ?v= と合わせて上げる
 const $ = (sel, root = document) => root.querySelector(sel);
 /** 要素が無くても落ちないイベント登録(古いHTMLがキャッシュされていても他の機能は動くように) */
 const on = (sel, ev, fn) => { const el = $(sel); if (el) el.addEventListener(ev, fn); else console.warn('要素がありません:', sel); };
@@ -40,6 +41,7 @@ const state = {
   teamsConfig: { version: 0, leaders: [], supports: [] }, // チーム設定(リーダー固定・R4サポート)
   substitutes: {}, // 今回だけの代理リーダー { [label]: name }(リーダーが休みのとき)
   members: emptyMembers(), // メンバーマスター(役職・戦力・リーダー候補・参加傾向・サブ垢)
+  fixed: emptyFixed(),     // 固定チーム分け { teamCount, assign: { 本垢名: 'A' } }
 };
 
 /* ---------- 共通 ---------- */
@@ -614,6 +616,7 @@ async function initMembers() {
     if (added) console.info(`メンバーマスター: 同梱データから ${added} 人を追加`);
   }
   renderMembers();
+  initFixed();
 }
 /** メンバーの名前を名前マスターにも入れておく(読み取りの補正に使う) */
 function addMemberNamesToMaster() {
@@ -735,6 +738,7 @@ on('#btn-members-save', 'click', () => {
   renderMembers();
   const sm = summarize(state.members);
   setStatus('#status-members', `保存しました(本垢 ${sm.mains} 人 / サブ垢 ${sm.subs} 人 / リーダー候補 ${sm.leaders} 人)。`);
+  renderFixed();
 });
 on('#btn-members-export', 'click', () => {
   readMembersForm();
@@ -751,7 +755,108 @@ on('#btn-members-reset', 'click', async () => {
   saveMembers(state.members);
   addMemberNamesToMaster();
   renderMembers();
+  renderFixed();
   setStatus('#status-members', '同梱の一覧に戻しました。');
+});
+
+/* ---------- チーム分け(固定チーム) ---------- */
+function initFixed() {
+  const saved = loadFixed();
+  if (saved) state.fixed = saved;
+  else state.fixed = emptyFixed(summarize(state.members).teamsFor(9));
+  const cnt = $('#fixed-count'); if (cnt) cnt.value = state.fixed.teamCount;
+  renderFixed();
+}
+const fmtM = (p) => (p == null ? '-' : `${Math.round(p * 10) / 10}M`);
+function renderFixed() {
+  const body = $('#fixed-summary tbody');
+  if (!body) return;
+  const master = state.members;
+  const { teams, unassigned } = teamStats(master, state.fixed);
+  body.innerHTML = teams.map((t) => `<tr>
+    <td><b>チーム${t.label}</b></td>
+    <td${t.mains.length && (t.mains.length < 8 || t.mains.length > 10) ? ' class="warn"' : ''}>${t.mains.length}</td>
+    <td>${t.active}</td>
+    <td>${fmtM(t.power)}</td>
+    <td class="names${t.mains.length && !t.r4.length ? ' warn' : ''}">${t.r4.length ? t.r4.map((m) => esc(m.name)).join('、') : (t.mains.length ? 'なし' : '')}</td>
+    <td class="names">${t.leaders.map((m) => esc(m.name)).join('、') || (t.mains.length ? 'なし' : '')}</td>
+    <td>${t.online} / ${t.offline} / ${t.absent} / ${t.unset}</td>
+    <td>${t.subs.length}</td>
+  </tr>`).join('');
+  const un = $('#fixed-unassigned');
+  if (un) un.textContent = unassigned.length ? `未定 ${unassigned.length} 人` : '全員のチームが決まっています';
+  const labels = labelsFor(state.fixed.teamCount);
+  const q = ($('#fixed-q')?.value || '').trim().toLowerCase();
+  const f = $('#fixed-filter')?.value || 'all';
+  const subsOf = (name) => master.members.filter((m) => m.sub && m.mainName === name).map((m) => m.name);
+  const rows = sortMembers(mainAccounts(master)).filter((m) => m.name).filter((m) => {
+    if (q && !m.name.toLowerCase().includes(q) && !sameName(m.name, q)) return false;
+    const t = teamOf(m, master, state.fixed);
+    if (f === 'none') return !t;
+    if (f !== 'all') return t === f;
+    return true;
+  });
+  const tbody = $('#fixed-table tbody');
+  tbody.innerHTML = rows.map((m) => {
+    const t = teamOf(m, master, state.fixed);
+    const subs = subsOf(m.name);
+    return `<tr data-name="${esc(m.name)}" class="${t ? '' : 'none'}">
+      <td><select class="team" data-f="team"><option value="">未定</option>${labels.map((l) => `<option value="${l}"${t === l ? ' selected' : ''}>${l}</option>`).join('')}</select></td>
+      <td>${esc(m.name)}</td><td>${esc(m.rank)}</td><td>${m.power ?? ''}</td>
+      <td>${m.leader ? '候補' : ''}</td><td>${esc(ACTIVITY_LABEL[m.activity] || '')}</td>
+      <td class="subs">${subs.map(esc).join('、')}</td>
+    </tr>`;
+  }).join('');
+  const sel = $('#fixed-filter');
+  if (sel && sel.options.length !== labels.length + 2) {
+    sel.innerHTML = `<option value="all">全チーム</option><option value="none">未定だけ</option>` + labels.map((l) => `<option value="${l}">チーム${l}</option>`).join('');
+    sel.value = f && [...sel.options].some((o) => o.value === f) ? f : 'all';
+  }
+}
+on('#fixed-count', 'change', (e) => {
+  const n = Math.min(26, Math.max(1, Number(e.target.value) || 1));
+  e.target.value = n;
+  state.fixed.teamCount = n;
+  const labels = new Set(labelsFor(n));
+  for (const [k, v] of Object.entries(state.fixed.assign)) if (!labels.has(v)) delete state.fixed.assign[k];
+  saveFixed(state.fixed);
+  renderFixed();
+  setStatus('#status-fixed', `チーム数を ${n} にしました。`);
+});
+on('#btn-fixed-auto', 'click', () => {
+  if (Object.keys(state.fixed.assign).length && !confirm('いまの割り当てを消して自動で振り分け直します。よろしいですか?')) return;
+  state.fixed.assign = autoAssign(state.members, state.fixed.teamCount);
+  saveFixed(state.fixed);
+  renderFixed();
+  const { teams } = teamStats(state.members, state.fixed);
+  const noR4 = teams.filter((t) => t.mains.length && !t.r4.length).map((t) => t.label);
+  setStatus('#status-fixed', `自動で振り分けました(${state.fixed.teamCount} チーム)。` + (noR4.length ? ` R4・R5 がいないチーム: ${noR4.join('・')}。` : '') + ' 表のプルダウンで入れ替えられます。');
+});
+on('#btn-fixed-clear', 'click', () => {
+  if (!confirm('全員を未定に戻します。よろしいですか?')) return;
+  state.fixed.assign = {};
+  saveFixed(state.fixed);
+  renderFixed();
+  setStatus('#status-fixed', '全員を未定に戻しました。');
+});
+on('#fixed-table', 'change', (e) => {
+  if (e.target.dataset.f !== 'team') return;
+  const name = e.target.closest('tr').dataset.name;
+  if (e.target.value) state.fixed.assign[name] = e.target.value; else delete state.fixed.assign[name];
+  saveFixed(state.fixed);
+  const keepQ = $('#fixed-q').value;
+  renderFixed();
+  $('#fixed-q').value = keepQ;
+  setStatus('#status-fixed', `${name} を ${e.target.value ? 'チーム' + e.target.value : '未定'} にしました。`);
+});
+on('#fixed-q', 'input', renderFixed);
+on('#fixed-filter', 'change', renderFixed);
+on('#btn-fixed-text', 'click', () => {
+  const ta = $('#fixed-text');
+  ta.value = fixedText(state.members, state.fixed, { showPower: $('#fixed-show-power').checked });
+  ta.hidden = false;
+  ta.focus(); ta.select();
+  navigator.clipboard?.writeText(ta.value).then(() => setStatus('#status-fixed', '文章をコピーしました(下の欄にも表示しています)。'), () => setStatus('#status-fixed', '下の欄の内容をコピーしてください。'));
 });
 
 /* ---------- 起動 ---------- */

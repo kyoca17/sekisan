@@ -238,3 +238,26 @@ test('members: seed merge keeps local edits and adds new people', async () => {
   const m3 = applyMembersSeedIfNewer(normalizeMembers({}), seed3).master;
   assert.deepEqual(m3.members.map((m) => m.name), ['ERROR', 'ERROR2', 'たは。', 'たは。sub']);
 });
+
+test('autoAssign puts one R4 per team, balances power and keeps subs with mains', async () => {
+  const { autoAssign, teamStats, fixedText, emptyFixed } = await import('../js/fixed.js');
+  const members = [];
+  for (let i = 0; i < 7; i++) members.push({ name: `R4-${i}`, rank: 'R4', power: 100 - i * 5, leader: false, activity: '', sub: false, mainName: '' });
+  for (let i = 0; i < 56; i++) members.push({ name: `M${i}`, rank: 'R3', power: 90 - i, leader: i < 7, activity: i % 9 === 0 ? 'absent' : 'online', sub: false, mainName: '' });
+  members.push({ name: 'M0sub', rank: 'R2', power: 10, leader: false, activity: '', sub: true, mainName: 'M0' });
+  const master = { alliance: 'and', members };
+  const fixed = { ...emptyFixed(7), assign: autoAssign(master, 7) };
+  const { teams, unassigned } = teamStats(master, fixed);
+  assert.equal(unassigned.length, 0);
+  for (const t of teams) {
+    assert.equal(t.r4.length, 1, `${t.label} has one R4`);
+    assert.equal(t.leaders.length, 1, `${t.label} has one leader candidate`);
+    assert.ok(t.mains.length >= 8 && t.mains.length <= 10, `${t.label} size ${t.mains.length}`);
+  }
+  const powers = teams.map((t) => t.activePower);
+  assert.ok(Math.max(...powers) - Math.min(...powers) < 40, `power spread ${powers}`);
+  assert.equal(teams.find((t) => t.mains.some((m) => m.name === 'M0')).subs[0].name, 'M0sub');
+  const text = fixedText(master, fixed);
+  assert.match(text, /■ チームA ・ \d+人 ・ 総戦力/);
+  assert.match(text, /サブ垢: M0sub/);
+});
