@@ -1,42 +1,53 @@
 【固定チーム表】同盟 and（2026-12-10 時点）
 リーダー候補を先頭に書いています。R4 が各チームの運営、リーダー候補は R4 不在時の代理です。サブ垢は本垢と同じチームです。
 
-■ チームA（10人）
+■ チームA（8人）
 リーダー候補: oreo
 R4: oreo、Velika、あかね
-★oreo / Velika / あかね / アトム / グレン / SUPERMICRO / naty5963 / nashika / AuroraDoraemon's / nakasuG
-サブ垢: オレサブ、MAGURO
+★oreo / Velika / あかね / TOURER V / ツンステ / たちゃ / Jaro / ラーメン戦隊@ピンク
+サブ垢: オレサブ
 
-■ チームB（10人）
+■ チームB（8人）
 リーダー候補: ERROR
-★ERROR / ベジータ / maki / takelight / KiiiiiNG / ドナドナドナ / イルカ / ありまる / ともきんぐ牧師 / ヒレカツ
-サブ垢: ERROR2、KING sub、チャオズ
+★ERROR / ベジータ / たらこ / ドナドナドナ / naby / SUPERMICRO / イトハナ / ライチ
+サブ垢: ERROR2、ＮＡＢＹ、チャオズ
 
-■ チームC（10人）
+■ チームC（7人）
 リーダー候補: ouka
-R4: ouka、おばけ？、おもち
-★ouka / おばけ？ / おもち / SEED / うゆ~ / りりのすけ / むちはな / pecas / たちゃ / みやび
-サブ垢: HAL、助三郎、oukaサブサブ
+R4: ouka、おばけ？
+★ouka / おばけ？ / ラ・フランス / りりのすけ / naty5963 / こんこん / sun
+サブ垢: HAL、助三郎
 
-■ チームD（10人）
+■ チームD（7人）
 リーダー候補: みーたん
 R4: ナギの玉三郎
-★みーたん / ナギの玉三郎 / ラ・フランス / やおや / kamonegi / たは。 / 小次郎 / こんこん / ぱるぱるの実 / 夜のゆーるる
-サブ垢: 玉サブ郎、たは。sub
+★みーたん / ナギの玉三郎 / maki / ななな / kamonegi / みみくろちゃん / pecas
+サブ垢: 玉サブ郎、nanana
 
-■ チームE（10人）
+■ チームE（8人）
 リーダー候補: いろろ
-R4: §Ti Amo§、アンネ
-★いろろ / §Ti Amo§ / アンネ / パトラ / ISFJのVanilla / 幸運の鳥ちゃん / naby / さかなさん / みみくろちゃん / ラーメン戦隊@ピンク
-サブ垢: Qoo、パトパト、ＮＡＢＹ
+R4: おもち、アンネ
+★いろろ / おもち / アンネ / パトラ / ISFJのVanilla / たは。 / 夜のゆーるる / ともきんぐ牧師
+サブ垢: Qoo、パトパト、たは。sub
 
-■ チームF（10人）
+■ チームF（8人）
 リーダー候補: ame
-R4: Tzuyuuuuuuuu、あしゅ
-★ame / Tzuyuuuuuuuu / あしゅ / たらこ / にほん / TOURER V / ツンステ / NA ni / ライチ / ルンルンルンバ
+R4: Tzuyuuuuuuuu
+★ame / Tzuyuuuuuuuu / グレン / さかなさん / NA ni / ぱるぱるの実 / nakasuG / ラーメン戦隊@グリーン
 サブ垢: load123456、Tzuyuラブ
 
-■ チームG（9人）
+■ チームG（7人）
 リーダー候補: 激熱のけけけ
-★激熱のけけけ / マカブラ / まひろ / ななな / sun / イトハナ / ラーメン戦隊@グリーン / nano / Jaro
-サブ垢: nanana、シケモク拾いlv10
+★激熱のけけけ / マカブラ / まひろ / 小次郎 / nashika / AuroraDoraemon's / nano
+サブ垢: シケモク拾いlv10
+
+■ チームH（8人）
+リーダー候補: 幸運の鳥ちゃん
+R4: §Ti Amo§
+★幸運の鳥ちゃん / §Ti Amo§ / SEED / イルカ / むちはな / ありまる / ヒレカツ / ルンルンルンバ
+
+■ チームI（8人）
+リーダー候補: あしゅ
+R4: あしゅ
+★あしゅ / うゆ~ / やおや / takelight / アトム / KiiiiiNG / にほん / みやび
+サブ垢: KING sub、oukaサブサブ、MAGURO
