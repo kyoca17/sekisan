@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "alliance": "and",
  "members": [
   {
@@ -23,7 +23,7 @@
   {
    "name": "Tzuyuuuuuuuu",
    "rank": "R4",
-   "power": 116.0,
+   "power": 116,
    "leader": false,
    "activity": "",
    "sub": false,
@@ -85,7 +85,7 @@
   },
   {
    "name": "玉サブ郎",
-   "rank": "R4",
+   "rank": "R2",
    "power": 35.8,
    "leader": false,
    "activity": "",
@@ -94,7 +94,7 @@
   },
   {
    "name": "オレサブ",
-   "rank": "R4",
+   "rank": "R2",
    "power": 24.9,
    "leader": false,
    "activity": "",
@@ -239,7 +239,7 @@
   {
    "name": "アトム",
    "rank": "R3",
-   "power": 63.0,
+   "power": 63,
    "leader": false,
    "activity": "",
    "sub": false,
@@ -275,7 +275,7 @@
   {
    "name": "たは。",
    "rank": "R3",
-   "power": 61.0,
+   "power": 61,
    "leader": false,
    "activity": "",
    "sub": false,
@@ -329,7 +329,7 @@
   {
    "name": "いろろ",
    "rank": "R3",
-   "power": 53.0,
+   "power": 53,
    "leader": false,
    "activity": "",
    "sub": false,
@@ -347,7 +347,7 @@
   {
    "name": "SUPERMICRO",
    "rank": "R3",
-   "power": 52.0,
+   "power": 52,
    "leader": false,
    "activity": "",
    "sub": false,
@@ -428,7 +428,7 @@
   {
    "name": "NA ni",
    "rank": "R3",
-   "power": 45.0,
+   "power": 45,
    "leader": false,
    "activity": "",
    "sub": false,
@@ -437,7 +437,7 @@
   {
    "name": "sun",
    "rank": "R3",
-   "power": 45.0,
+   "power": 45,
    "leader": false,
    "activity": "",
    "sub": false,
@@ -446,7 +446,7 @@
   {
    "name": "みみくろちゃん",
    "rank": "R3",
-   "power": 45.0,
+   "power": 45,
    "leader": false,
    "activity": "",
    "sub": false,
@@ -518,7 +518,7 @@
   {
    "name": "ririka",
    "rank": "R3",
-   "power": 35.0,
+   "power": 35,
    "leader": false,
    "activity": "",
    "sub": false,
@@ -671,7 +671,7 @@
   {
    "name": "oukaサブサブ",
    "rank": "R2",
-   "power": 24.0,
+   "power": 24,
    "leader": false,
    "activity": "",
    "sub": true,
@@ -698,7 +698,7 @@
   {
    "name": "ＮＡＢＹ",
    "rank": "R2",
-   "power": 14.0,
+   "power": 14,
    "leader": false,
    "activity": "",
    "sub": true,
