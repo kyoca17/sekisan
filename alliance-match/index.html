@@ -6,17 +6,19 @@
 <meta name="color-scheme" content="light dark">
 <title>同盟 3人組マッチング</title>
 <meta name="description" content="投票メンバーのスクリーンショットから名前・戦力・開催日時を読み取り、戦力の高いメンバーを軸に3人組を自動編成して、お知らせ文を作ります。すべてブラウザ内で処理され、画像は外部に送信されません。">
-<link rel="stylesheet" href="./css/style.css?v=18">
+<link rel="stylesheet" href="./css/style.css?v=20">
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@7/dist/tesseract.min.js" crossorigin="anonymous"></script>
 </head>
 <body>
 <header class="top">
-  <h1>同盟 3人組マッチング <span class="ver" title="更新履歴は「使い方」タブの最後にあります">v1.7</span></h1>
+  <h1>同盟 3人組マッチング <span class="ver" title="更新履歴は「使い方」タブの最後にあります">v1.9</span></h1>
   <nav class="tabs" role="tablist">
     <button class="tab on" data-tab="match" role="tab">マッチング</button>
     <button class="tab" data-tab="names" role="tab">名前の修正</button>
     <button class="tab" data-tab="template" role="tab">お知らせ文編集</button>
     <button class="tab" data-tab="teams" role="tab">チーム設定</button>
+    <button class="tab" data-tab="members" role="tab">メンバー</button>
+    <button class="tab" data-tab="fixed" role="tab">チーム分け</button>
     <button class="tab" data-tab="help" role="tab">使い方</button>
   </nav>
 </header>
@@ -129,6 +131,85 @@
   </div>
 </section>
 
+<!-- ===== メンバーマスター ===== -->
+<section class="screen" id="screen-members">
+  <div class="card">
+    <h2>メンバー <span class="hint" id="members-alliance"></span></h2>
+    <p class="hint">同盟メンバーの一覧です。役職・戦力・リーダー候補・参加傾向・サブ垢の本垢を登録して「保存」します(この端末に保存されます)。ここに登録した名前は、スクショの読み取り補正にも使われます。</p>
+    <div class="summary" id="members-summary"></div>
+    <div class="opts">
+      <input type="search" id="members-q" placeholder="名前で探す">
+      <select id="members-filter">
+        <option value="all">全員</option>
+        <option value="main">本垢だけ</option>
+        <option value="sub">サブ垢だけ</option>
+        <option value="r4">R4・R5</option>
+        <option value="leader">リーダー候補</option>
+        <option value="online">オンライン多め</option>
+        <option value="offline">オフライン参加</option>
+        <option value="absent">不参加気味</option>
+        <option value="unset">参加傾向が未設定</option>
+      </select>
+    </div>
+    <div class="table-wrap">
+      <table class="tbl members" id="members-table">
+        <thead><tr><th>名前</th><th>役職</th><th>戦力(M)</th><th title="リーダー候補">リーダー候補</th><th>参加傾向</th><th>サブ垢</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="row-actions">
+      <button class="btn" id="btn-members-add">＋ メンバーを追加</button>
+      <button class="btn" id="btn-members-from-voters" title="マッチング画面で読み取った名前のうち、未登録の人を追加します">読み取った名前を追加</button>
+    </div>
+    <div class="row-actions">
+      <button class="btn pri" id="btn-members-save">保存</button>
+      <button class="btn" id="btn-members-export">一覧を書き出す</button>
+      <button class="btn" id="btn-members-reset">同梱の一覧に戻す</button>
+    </div>
+    <div class="status" id="status-members" aria-live="polite"></div>
+    <textarea id="members-export" rows="6" hidden readonly></textarea>
+    <p class="hint">「一覧を書き出す」で出た内容を管理者(開発側)に送ると、同梱データを更新して全員の端末に配布できます。</p>
+  </div>
+</section>
+
+<!-- ===== チーム分け ===== -->
+<section class="screen" id="screen-fixed">
+  <div class="card">
+    <h2>チーム分け <span class="hint">固定チームを決める一覧</span></h2>
+    <p class="hint">「メンバー」タブの本垢を各チームに振り分けます。サブ垢は本垢と同じチームに自動で付きます。割り当てはこの端末に自動保存されます。</p>
+    <div class="opts">
+      <label>チーム数 <input type="number" id="fixed-count" min="1" max="26" value="7"></label>
+      <button class="btn" id="btn-fixed-auto" title="R4・R5を各チーム1人 → リーダー候補を分散 → 残りを総戦力が近づくように振り分けます">自動で振り分け</button>
+      <button class="btn" id="btn-fixed-clear">全員を未定に戻す</button>
+    </div>
+    <div class="table-wrap">
+      <table class="tbl fixed-summary" id="fixed-summary">
+        <thead><tr><th>チーム</th><th>本垢</th><th title="不参加気味を除いた人数">参加見込み</th><th>総戦力</th><th>R4・R5</th><th>リーダー候補</th><th title="オンライン多め / オフライン参加 / 不参加気味 / 未設定">傾向(ｵﾝ/ｵﾌ/不参加/未設定)</th><th>サブ垢</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="status" id="status-fixed" aria-live="polite"></div>
+  </div>
+  <div class="card">
+    <h2>メンバー一覧 <span class="hint" id="fixed-unassigned"></span></h2>
+    <div class="opts">
+      <input type="search" id="fixed-q" placeholder="名前で探す">
+      <select id="fixed-filter"><option value="all">全チーム</option><option value="none">未定だけ</option></select>
+    </div>
+    <div class="table-wrap">
+      <table class="tbl fixed" id="fixed-table">
+        <thead><tr><th>チーム</th><th>名前</th><th>役職</th><th>戦力(M)</th><th>リーダー候補</th><th>参加傾向</th><th>サブ垢</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="row-actions">
+      <button class="btn pri" id="btn-fixed-text">お知らせ用の文章を出す</button>
+      <label class="inline"><input type="checkbox" id="fixed-show-power" checked> 戦力も載せる</label>
+    </div>
+    <textarea id="fixed-text" rows="10" hidden readonly></textarea>
+  </div>
+</section>
+
 <!-- ===== チーム設定 ===== -->
 <section class="screen" id="screen-teams">
   <div class="card">
@@ -194,6 +275,12 @@ maL"></textarea>
     <h2>更新履歴</h2>
     <p class="hint">新しいものが上です。左上のバージョン番号(v1.7 など)がどの版かの目印です。</p>
     <dl class="changelog">
+      <dt>v1.9 <span>2026-12-10</span></dt>
+      <dd>「チーム分け」タブを追加: メンバーマスターの本垢を固定チームに振り分ける一覧。チーム数を決めて自動振り分け(R4・R5を各チーム1人、リーダー候補を分散、総戦力を平均化、不参加気味は最後に分散)、手で入れ替え、チームごとの人数・総戦力・傾向の集計、お知らせ用の文章出力。サブ垢は本垢と同じチームに付く。</dd>
+      <dt>v1.8 <span>2026-12-09</span></dt>
+      <dd>「メンバー」タブを追加: 同盟(and)メンバー83人を同梱。役職・戦力・リーダー候補・参加傾向(オンライン多め / オフライン参加 / 不参加気味)・サブ垢の本垢を登録できる。</dd>
+      <dd>読み取った名前から未登録メンバーを追加、一覧の書き出し(配布用)。</dd>
+      <dd>飾り記号付きの名前(⊰HAL⊱ など)を登録名に確実に寄せる。</dd>
       <dt>v1.7 <span>2026-11-16</span></dt>
       <dd>「チーム設定」のリーダー欄・サポート欄に、今回読み取ったスクショの名前から選べるプルダウンを追加。</dd>
       <dt>v1.6 <span>2026-11-16</span></dt>
@@ -228,6 +315,6 @@ maL"></textarea>
 </main>
 
 <footer class="foot">alliance-match — 画像は端末内で処理されます</footer>
-<script type="module" src="./js/app.js?v=18"></script>
+<script type="module" src="./js/app.js?v=20"></script>
 </body>
 </html>

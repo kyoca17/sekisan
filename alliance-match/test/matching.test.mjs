@@ -206,3 +206,58 @@ test('resolveName: decorated OCR tail resolves by registered-name prefix', async
   // 短い登録名(3文字未満)や複数候補では誤って寄せない
   assert.equal(resolveName('ma', master).name, 'ma');
 });
+
+test('resolveName: decorated exact match (⊰HAL⊱ → HAL)', async () => {
+  const { resolveName } = await import('../js/matching.js');
+  const master = { names: ['HAL', 'ouka', 'ERROR', 'ERROR2'], aliases: {} };
+  assert.equal(resolveName('⊰HAL⊱', master).name, 'HAL');
+  assert.equal(resolveName('⊰ouka⊱', master).name, 'ouka');
+  assert.equal(resolveName('꧁ERROR꧂', master).name, 'ERROR');
+});
+
+test('members: seed merge keeps local edits and adds new people', async () => {
+  const { normalizeMembers, applyMembersSeedIfNewer, summarize } = await import('../js/members.js');
+  const cur = normalizeMembers({ seedVersion: 1, alliance: 'and', members: [{ name: 'oreo', rank: 'R4', power: 87.4, leader: true, activity: 'online' }, { name: 'オレサブ', rank: 'R4', sub: true, mainName: 'oreo' }] });
+  const seed = normalizeMembers({ version: 2, alliance: 'and', members: [{ name: 'oreo', rank: 'R3' }, { name: 'ERROR', rank: 'R3', power: 68.3 }] });
+  seed.seedVersion = 2;
+  const { master, applied, added } = applyMembersSeedIfNewer(cur, seed);
+  assert.equal(applied, true);
+  assert.equal(added, 1);
+  const oreo = master.members.find((m) => m.name === 'oreo');
+  assert.equal(oreo.rank, 'R4', 'local edit kept');
+  assert.equal(oreo.activity, 'online');
+  const sm = summarize(master);
+  assert.equal(sm.mains, 2);
+  assert.equal(sm.subs, 1);
+  assert.equal(sm.leaders, 1);
+  // 同梱が新しくなければ何もしない
+  assert.equal(applyMembersSeedIfNewer(master, seed).applied, false);
+  // ERROR と ERROR2、たは。と たは。sub は別人として両方残る
+  const seed3 = normalizeMembers({ version: 3, members: [{ name: 'ERROR' }, { name: 'ERROR2', sub: true }, { name: 'たは。' }, { name: 'たは。sub', sub: true }] });
+  seed3.seedVersion = 3;
+  const m3 = applyMembersSeedIfNewer(normalizeMembers({}), seed3).master;
+  assert.deepEqual(m3.members.map((m) => m.name), ['ERROR', 'ERROR2', 'たは。', 'たは。sub']);
+});
+
+test('autoAssign puts one R4 per team, balances power and keeps subs with mains', async () => {
+  const { autoAssign, teamStats, fixedText, emptyFixed } = await import('../js/fixed.js');
+  const members = [];
+  for (let i = 0; i < 7; i++) members.push({ name: `R4-${i}`, rank: 'R4', power: 100 - i * 5, leader: false, activity: '', sub: false, mainName: '' });
+  for (let i = 0; i < 56; i++) members.push({ name: `M${i}`, rank: 'R3', power: 90 - i, leader: i < 7, activity: i % 9 === 0 ? 'absent' : 'online', sub: false, mainName: '' });
+  members.push({ name: 'M0sub', rank: 'R2', power: 10, leader: false, activity: '', sub: true, mainName: 'M0' });
+  const master = { alliance: 'and', members };
+  const fixed = { ...emptyFixed(7), assign: autoAssign(master, 7) };
+  const { teams, unassigned } = teamStats(master, fixed);
+  assert.equal(unassigned.length, 0);
+  for (const t of teams) {
+    assert.equal(t.r4.length, 1, `${t.label} has one R4`);
+    assert.equal(t.leaders.length, 1, `${t.label} has one leader candidate`);
+    assert.ok(t.mains.length >= 8 && t.mains.length <= 10, `${t.label} size ${t.mains.length}`);
+  }
+  const powers = teams.map((t) => t.activePower);
+  assert.ok(Math.max(...powers) - Math.min(...powers) < 40, `power spread ${powers}`);
+  assert.equal(teams.find((t) => t.mains.some((m) => m.name === 'M0')).subs[0].name, 'M0sub');
+  const text = fixedText(master, fixed);
+  assert.match(text, /■ チームA ・ \d+人 ・ 総戦力/);
+  assert.match(text, /サブ垢: M0sub/);
+});
