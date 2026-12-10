@@ -8,7 +8,7 @@
    "name": "§Ti Amo§",
    "rank": "R5",
    "power": 119.5,
-   "leader": true,
+   "leader": false,
    "sub": false,
    "mainName": ""
   },
@@ -436,13 +436,13 @@
    "mainName": ""
   },
   {
-   "team": "G",
-   "name": "6&Cみんな愛してる！byひろゆ",
-   "rank": "R3",
+   "team": "F",
+   "name": "load123456",
+   "rank": "R2",
    "power": 45.1,
    "leader": false,
-   "sub": false,
-   "mainName": ""
+   "sub": true,
+   "mainName": "Tzuyuuuuuuuu"
   },
   {
    "team": "F",
