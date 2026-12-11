@@ -1,0 +1,32 @@
+name: sync-teams
+# Google スプレッドシート（マスタ）から固定チーム表を作り直して main に反映する
+on:
+  schedule:
+    - cron: '17 * * * *'   # 毎時17分（UTC）
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sync-teams
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: シートを読んでページを再生成
+        working-directory: alliance-match
+        env:
+          SHEET_ID: ${{ vars.SHEET_ID }}
+        run: node scripts/sync-from-sheet.mjs
+      - name: 変更があればコミット
+        run: |
+          git add alliance-match/data/fixed-teams.json alliance-match/data/team-rules.json alliance-match/teams.html alliance-match/teams.txt
+          if git diff --cached --quiet; then echo "変更なし"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "alliance-match: チーム表をスプレッドシートから自動更新"
+          git push

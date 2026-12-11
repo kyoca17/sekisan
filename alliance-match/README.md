@@ -99,6 +99,18 @@
 初回アクセス時は Tesseract.js 本体と日本語・英語の言語データ(合計 10MB 弱)を jsDelivr CDN から取得します。
 2回目以降はブラウザにキャッシュされます。
 
+## 固定チーム表(teams.html)の自動更新
+
+固定チーム表のマスタは Google スプレッドシートです。`.github/workflows/sync-teams.yml` が毎時シートを読み、
+`scripts/sync-from-sheet.mjs` で `data/fixed-teams.json` と `data/team-rules.json` を更新し、`scripts/build-teams-page.mjs` で
+`teams.html` / `teams.txt` を作り直して main にコミットします。
+
+- リポジトリ変数 `SHEET_ID`(Settings → Secrets and variables → Actions → Variables)にスプレッドシートの ID を入れる
+- シートは「リンクを知っている人」が閲覧できる共有設定にしておく(編集はリンクを渡した人だけ)
+- 「メンバー」シートは 1 行目の見出し(チーム / 名前 / 階級 / 戦力(M) / リーダー候補 / 参加傾向 / サブ垢 / 本垢 / 備考)を変えない
+- チームが「脱退」の行は公開ページに出ない
+- 手元で試す: `node scripts/sync-from-sheet.mjs --from-dir <CSVのあるフォルダ>`(`メンバー.csv` と `運用ルール.csv`)
+
 ## claude.ai の Artifact として公開する
 
 GitHub Pages を使わずに、claude.ai 上のページとして動かすこともできます。Artifact では外部CDNからの実行時取得ができないため、
