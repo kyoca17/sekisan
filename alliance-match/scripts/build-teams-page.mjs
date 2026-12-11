@@ -14,7 +14,8 @@ if (process.argv[2]) {
   fs.writeFileSync(dataPath, JSON.stringify({ version: 1, alliance: 'and', updatedAt: new Date().toISOString().slice(0, 10), members }, null, 1) + '\n');
 }
 const snap = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
-const members = snap.members;
+// 「脱退」はマスタに残すが、公開ページ・テキストには載せない
+const members = snap.members.filter((m) => m.team !== '脱退');
 const labels = [...new Set(members.map((m) => m.team))].filter((t) => t && t !== '未定').sort();
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const rk = { R5: 0, R4: 1, R3: 2, R2: 3, R1: 4 };
