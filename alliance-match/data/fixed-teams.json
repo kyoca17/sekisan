@@ -1,7 +1,7 @@
 {
  "version": 1,
  "alliance": "and",
- "updatedAt": "2026-12-10",
+ "updatedAt": "2026-12-11",
  "members": [
   {
    "team": "E",
@@ -67,7 +67,7 @@
    "mainName": ""
   },
   {
-   "team": "F",
+   "team": "G",
    "name": "あしゅ",
    "rank": "R4",
    "power": 62.9,
@@ -94,7 +94,7 @@
    "mainName": ""
   },
   {
-   "team": "E",
+   "team": "B",
    "name": "アンネ",
    "rank": "R4",
    "power": 60.3,
@@ -148,7 +148,7 @@
    "mainName": ""
   },
   {
-   "team": "G",
+   "team": "F",
    "name": "まひろ",
    "rank": "R3",
    "power": 84.2,
@@ -292,7 +292,7 @@
    "mainName": ""
   },
   {
-   "team": "B",
+   "team": "E",
    "name": "KiiiiiNG",
    "rank": "R3",
    "power": 56.3,
@@ -757,7 +757,7 @@
    "power": 10.8,
    "leader": false,
    "sub": true,
-   "mainName": ""
+   "mainName": "???"
   },
   {
    "team": "D",
